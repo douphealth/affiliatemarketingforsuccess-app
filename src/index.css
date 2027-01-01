@@ -356,11 +356,15 @@ h3 {
   width: 90px;
   height: 90px;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   background: radial-gradient(circle, var(--bg-surface) 60%, transparent 62%);
   margin: 0 auto 12px auto;
+}
+
+/* The number stands in the middle of its ring, not beside it */
+.score-circle > * {
+  grid-area: 1 / 1;
 }
 
 .score-value {
@@ -586,5 +590,77 @@ tr:hover td {
   100% {
     stroke-dasharray: 90, 150;
     stroke-dashoffset: -124;
+  }
+}
+
+/* A long address or line stays inside its panel and does not push the next panel off the screen */
+.main-content [style*="grid-template-columns"] > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Phones and small tablets: the menu stands above the screen and slides sideways, side-by-side panels stack */
+@media (max-width: 860px) {
+  .app-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px;
+    min-width: 0;
+  }
+  .sidebar-logo {
+    margin-bottom: 12px;
+  }
+  .sidebar-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .sidebar-item button {
+    white-space: nowrap;
+    min-height: 44px;
+  }
+  .sidebar-footer {
+    margin-top: 12px;
+  }
+  .main-content {
+    padding: 20px 16px;
+    overflow-x: hidden;
+  }
+  .main-content [style*="grid-template-columns"],
+  .main-content .editor-workspace {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .main-content [style*="flex"]:not([style*="column"]) {
+    flex-wrap: wrap;
+  }
+  .main-content [style*="flex"] > *,
+  .main-content .glass-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .main-content .btn {
+    white-space: normal;
+  }
+  .main-content .editor-workspace,
+  .main-content .editor-main,
+  .main-content .editor-sidebar {
+    height: auto;
+  }
+  .main-content .editor-textarea {
+    min-height: 320px;
+  }
+  .section-header {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .section-header > *,
+  .section-header .glass-card {
+    flex-wrap: wrap;
+    max-width: 100%;
   }
 }

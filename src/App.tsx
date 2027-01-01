@@ -152,7 +152,7 @@ export const App: React.FC = () => {
               Sponsored by Affiliate Marketing for Success
             </p>
             <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: '1.5' }}>
-              Analyze your site's SEO diagnostics, AI search citations readiness, internal link distributions, and affiliate monetization layout gaps in 60 seconds.
+              See how a growth audit works: SEO diagnostics, AI search readiness, internal links and affiliate layout, shown with example data. Your site is not opened or measured.
             </p>
           </div>
 
@@ -180,16 +180,15 @@ export const App: React.FC = () => {
                 style={{ padding: '10px 14px', fontSize: '14.5px', background: '#000', cursor: 'pointer' }}
                 disabled={connecting}
               >
-                <option value="simulate">Simulated Sandbox Diagnostics (Instant)</option>
-                <option value="live">Live Outbound Sitemap Scraper (Axios + Cheerio)</option>
+                <option value="simulate">Example data (instant, nothing is fetched)</option>
               </select>
             </div>
 
             <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: '12px', fontSize: '15px' }} disabled={connecting}>
               {connecting ? (
-                <>Analyzing Website...</>
+                <>Preparing the example...</>
               ) : (
-                <>Run Growth Audit <ArrowRight size={16} /></>
+                <>Open the example audit <ArrowRight size={16} /></>
               )}
             </button>
           </form>
@@ -273,6 +272,10 @@ export const App: React.FC = () => {
 
       {/* Main Panel Content Screen */}
       <main className="main-content">
+        {/* Every number in this app comes from src/utils/localDb.ts. It must never pass for a measurement of the visitor's site. */}
+        <p role="note" style={{ margin: '0 0 20px', padding: '10px 14px', border: '1px solid var(--accent-amber)', borderRadius: '8px', fontSize: '13px', lineHeight: '1.5', color: 'var(--text-primary)' }}>
+          <strong>Example data.</strong> Nothing here was measured on {siteName || 'your site'}. The pages, scores, traffic figures and recommendations are invented to show how the tool works.
+        </p>
         {renderActiveView()}
       </main>
     </div>
