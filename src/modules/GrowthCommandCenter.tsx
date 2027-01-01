@@ -84,7 +84,7 @@ export const GrowthCommandCenter: React.FC<GrowthCommandCenterProps> = ({ onNavi
       <div className="section-header">
         <div>
           <h1>Growth Command Center</h1>
-          <p className="page-subtitle">Daily strategy and scores for <strong>{data?.name || 'your domain'}</strong></p>
+          <p className="page-subtitle">Example strategy and scores for <strong>{data?.name || 'your domain'}</strong></p>
         </div>
         <div className="glass-card" style={{ padding: '12px 18px', display: 'flex', alignItems: 'center', gap: '16px', margin: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -95,13 +95,12 @@ export const GrowthCommandCenter: React.FC<GrowthCommandCenterProps> = ({ onNavi
               className="form-input" 
               style={{ padding: '4px 8px', fontSize: '12px', cursor: 'pointer', background: '#000' }}
             >
-              <option value="simulate">Simulate Sandbox (Recommended)</option>
-              <option value="live">Live Outbound Scrape</option>
+              <option value="simulate">Example data</option>
             </select>
           </div>
           <button className="btn btn-primary btn-sm" onClick={triggerCrawl} disabled={crawling}>
             <Play size={14} />
-            {crawling ? 'Crawling Site...' : 'Run Diagnostics'}
+            {crawling ? 'Loading the example...' : 'Load the example again'}
           </button>
         </div>
       </div>
